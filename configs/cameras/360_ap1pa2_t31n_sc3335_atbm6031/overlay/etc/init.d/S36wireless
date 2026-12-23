@@ -358,7 +358,11 @@ start() {
 			n=0
 			while [ "$n" -lt 3 ]; do
 				n=$((n+1))
-				modprobe $WLAN_MODULE_NAME $WLAN_MODULE_OPTS && break
+				if modprobe $WLAN_MODULE_NAME $WLAN_MODULE_OPTS; then
+					sleep 2
+					/sbin/ifup wlan0 >/dev/null 2>&1
+					break
+				fi
 				/sbin/gpio set 53 0; sleep 1; /sbin/gpio set 53 1; sleep 1
 				/sbin/mmc 1 -r >/dev/null 2>&1; sleep 1
 				/sbin/mmc 1 >/dev/null 2>&1; sleep 1
